@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin | Transactions</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f7f2;color:#25352a;font-family:Arial,sans-serif}
+header{background:#176b35;color:#fff;padding:18px 5%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header a{color:white;text-decoration:none;font-weight:600}main{max-width:1150px;margin:30px auto;padding:0 18px}h1{color:#176b35}
+.card{background:white;border-radius:12px;padding:20px;box-shadow:0 3px 14px #173b1710;overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:700px}th,td{text-align:left;padding:12px;border-bottom:1px solid #e5ebe3}th{background:#eaf2e8}
+</style></head><body><header><strong>AgriConnect AI — Admin</strong><a href="{{ url_for('admin_dashboard') }}">← Dashboard</a></header>
+<main><h1>All Transactions</h1><div class="card"><table><thead><tr><th>ID</th><th>Crop</th><th>Farmer</th><th>Buyer</th><th>Total</th><th>Status</th><th>Date</th></tr></thead>
+<tbody>{% for row in rows %}<tr><td>{{ row.transaction_id }}</td><td>{{ row.crop_name }}</td><td>{{ row.farmer_name }}</td><td>{{ row.buyer_name }}</td><td>₹{{ row.total_amount }}</td><td>{{ row.status|title }}</td><td>{{ row.transaction_date }}</td></tr>
+{% else %}<tr><td colspan="7">No transactions found.</td></tr>{% endfor %}</tbody></table></div></main></body></html>

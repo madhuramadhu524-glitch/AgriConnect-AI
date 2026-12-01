@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Bids | AgriConnect AI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f3f7f2;
+            color: #25352a;
+        }
+
+        header {
+            background: #176b35;
+            color: white;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            color: #176b35;
+        }
+
+        .bid-card {
+            background: white;
+            padding: 22px;
+            margin: 18px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000010;
+        }
+
+        .bid-card h3 {
+            color: #176b35;
+            margin-top: 0;
+            text-transform: capitalize;
+        }
+
+        .details {
+            line-height: 1.9;
+        }
+
+        .status {
+            font-weight: bold;
+            text-transform: capitalize;
+        }
+
+        .pending {
+            color: #d18a00;
+        }
+
+        .accepted {
+            color: #16803c;
+        }
+
+        .rejected {
+            color: #c62828;
+        }
+
+        button {
+            padding: 11px 20px;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 8px 8px 0 0;
+        }
+
+        .accept {
+            background: #16803c;
+        }
+
+        .reject {
+            background: #c62828;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 11px 18px;
+            background: #e5eee4;
+            color: #176b35;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .empty {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <strong>🌿 AgriConnect AI</strong>
+    <a href="{{ url_for('farmer_dashboard') }}">Dashboard</a>
+</header>
+
+<main>
+
+    <h1>Farmer Bid Management</h1>
+    <p>View and manage offers received from buyers.</p>
+
+    {% if bids %}
+
+        {% for bid in bids %}
+
+        <div class="bid-card">
+
+            <h3>{{ bid.crop_name }}</h3>
+
+            <div class="details">
+                <p><strong>Bid ID:</strong> {{ bid.bid_id }}</p>
+                <p><strong>Buyer:</strong> {{ bid.buyer_name }}</p>
+                <p><strong>Bid Amount:</strong> ₹{{ bid.bid_amount }}</p>
+                <p><strong>Quantity:</strong> {{ bid.quantity }} kg</p>
+
+                <p>
+                    <strong>Status:</strong>
+                    <span class="status {{ bid.status }}">
+                        {{ bid.status }}
+                    </span>
+                </p>
+
+                <p><strong>Date:</strong> {{ bid.created_at }}</p>
+            </div>
+
+            {% if bid.status == 'pending' %}
+
+            <form method="POST"
+                  action="{{ url_for('farmer_update_bid', bid_id=bid.bid_id, action='accepted') }}"
+                  style="display:inline;">
+
+                <button type="submit" class="accept">
+                    Accept Bid
+                </button>
+            </form>
+
+            <form method="POST"
+                  action="{{ url_for('farmer_update_bid', bid_id=bid.bid_id, action='rejected') }}"
+                  style="display:inline;">
+
+                <button type="submit" class="reject">
+                    Reject Bid
+                </button>
+            </form>
+
+            {% else %}
+
+                <p>This bid has already been processed.</p>
+
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h3>No bids received yet.</h3>
+            <p>Buyer offers will appear here.</p>
+        </div>
+
+    {% endif %}
+
+    <a href="{{ url_for('farmer_dashboard') }}" class="back">
+        ← Back to Dashboard
+    </a>
+
+</main>
+
+</body>
+</html>

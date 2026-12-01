@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bids - AgriConnect AI</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7f2;
+            margin: 0;
+            padding: 25px;
+        }
+        h2 { color: #246b36; }
+        .bid-card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ddd;
+        }
+        .status {
+            font-weight: bold;
+            text-transform: capitalize;
+        }
+        .pending { color: #d18a00; }
+        .accepted { color: green; }
+        .rejected { color: red; }
+        a { color: #246b36; }
+    </style>
+</head>
+<body>
+
+    <h2>My Submitted Bids</h2>
+    <a href="{{ url_for('buyer_dashboard') }}">← Back to Dashboard</a>
+
+    {% if bids %}
+        {% for bid in bids %}
+        <div class="bid-card">
+            <h3>{{ bid.crop_name }}</h3>
+            <p><strong>Farmer:</strong> {{ bid.farmer_name }}</p>
+            <p><strong>Bid Amount:</strong> ₹{{ bid.bid_amount }}</p>
+            <p><strong>Quantity:</strong> {{ bid.quantity }} {{ bid.unit }}</p>
+            <p>
+                <strong>Status:</strong>
+                <span class="status {{ bid.status }}">
+                    {{ bid.status }}
+                </span>
+            </p>
+            <p><strong>Submitted:</strong> {{ bid.created_at }}</p>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>You have not placed any bids yet.</p>
+    {% endif %}
+
+</body>
+</html>

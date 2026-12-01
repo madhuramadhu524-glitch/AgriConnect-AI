@@ -1,0 +1,27 @@
+AGRICONNECT AI - INTEGRATED AI MODULE QUICK START
+
+1. Extract this ZIP.
+2. Open the AgriConnect-AI folder in VS Code.
+3. Create your local .env file from .env.example and enter your own MySQL password.
+   Do not share your .env file.
+4. Activate your virtual environment (if used).
+5. Install dependencies:
+      pip install -r requirements.txt
+6. Ensure MySQL is running and the agric_connect database/schema is installed.
+7. Run:
+      py app.py
+8. Sign in as a farmer or buyer.
+9. Open:
+      /dashboard   - AI Market Intelligence Dashboard
+      /assistant   - English/Kannada Agricultural Assistant
+
+IMPORTANT:
+- The added AI market dashboard uses datasets/cleaned_market_prices.csv.
+- The included market snapshot is dated 28 November 2026 and is demonstration/reference data,
+  not a live market feed. Do not present it as real-time market pricing.
+- Three-day trends are only the three dates present in the supplied dataset.
+- Voice input/output uses browser Web Speech APIs. Use a supported browser (Chrome recommended),
+  allow microphone access, and check device/network language support for Kannada.
+- The included assistant uses dataset-based rule/question matching. This ZIP does NOT contain
+  a verified Gemini API integration. GEMINI_API_KEY is only a placeholder in .env.example.
+- MySQL-dependent features still require your own local database and credentials.

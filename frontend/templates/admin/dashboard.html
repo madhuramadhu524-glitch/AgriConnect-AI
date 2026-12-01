@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgriConnect AI | Admin Dashboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f7f2;color:#25352a;font-family:Arial,sans-serif}
+header{background:#176b35;color:#fff;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+header nav{display:flex;gap:16px;flex-wrap:wrap}header a{color:white;text-decoration:none;font-weight:600}
+main{max-width:1180px;margin:30px auto;padding:0 18px}h1{color:#176b35}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:16px}
+.card{background:white;border-radius:12px;padding:20px;box-shadow:0 3px 14px #173b1710}
+.metric{font-size:30px;font-weight:700;color:#176b35;margin-bottom:6px}.muted{color:#6b786d}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 26px}
+.btn{display:inline-block;background:#176b35;color:white;padding:11px 16px;border-radius:7px;text-decoration:none;font-weight:600}
+.btn.alt{background:#e6efe5;color:#176b35}
+table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:12px;border-bottom:1px solid #e5ebe3}th{background:#eaf2e8}
+.table-wrap{overflow:auto}.section-title{margin-top:28px}
+@media(max-width:600px){header{align-items:flex-start}main{margin-top:20px}}
+</style></head>
+<body>
+<header><strong>🌿 AgriConnect AI — Admin</strong><nav>
+<a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+<a href="{{ url_for('admin_farmers') }}">Farmers</a>
+<a href="{{ url_for('admin_buyers') }}">Buyers</a>
+<a href="{{ url_for('admin_products') }}">Products</a>
+<a href="{{ url_for('admin_transactions') }}">Transactions</a>
+<a href="{{ url_for('auth.logout') }}">Logout</a>
+</nav></header>
+<main>
+<h1>Admin Dashboard</h1><p class="muted">Platform overview and management shortcuts.</p>
+<div class="grid">
+<div class="card"><div class="metric">{{ farmers }}</div><strong>Total Farmers</strong></div>
+<div class="card"><div class="metric">{{ buyers }}</div><strong>Total Buyers</strong></div>
+<div class="card"><div class="metric">{{ products }}</div><strong>Total Products</strong></div>
+<div class="card"><div class="metric">{{ bids }}</div><strong>Total Bids</strong></div>
+<div class="card"><div class="metric">{{ transactions }}</div><strong>Total Transactions</strong></div>
+<div class="card"><div class="metric">{{ pending_transactions }}</div><strong>Pending Payments</strong></div>
+<div class="card"><div class="metric">₹{{ revenue }}</div><strong>Completed Transaction Value</strong></div>
+</div>
+<h2 class="section-title">Management</h2>
+<div class="actions">
+<a class="btn" href="{{ url_for('admin_farmers') }}">Manage Farmers</a>
+<a class="btn" href="{{ url_for('admin_buyers') }}">Manage Buyers</a>
+<a class="btn" href="{{ url_for('admin_products') }}">Manage Products</a>
+<a class="btn" href="{{ url_for('admin_transactions') }}">View Transactions</a>
+</div>
+<h2 class="section-title">Recent Transactions</h2>
+<div class="card table-wrap"><table>
+<thead><tr><th>ID</th><th>Crop</th><th>Farmer</th><th>Buyer</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead>
+<tbody>{% for t in recent_transactions %}
+<tr><td>{{ t.transaction_id }}</td><td>{{ t.crop_name }}</td><td>{{ t.farmer_name }}</td><td>{{ t.buyer_name }}</td><td>₹{{ t.total_amount }}</td><td>{{ t.status|title }}</td><td>{{ t.transaction_date }}</td></tr>
+{% else %}<tr><td colspan="7" class="muted">No transactions recorded yet.</td></tr>{% endfor %}</tbody>
+</table></div>
+</main></body></html>

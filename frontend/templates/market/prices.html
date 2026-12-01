@@ -1,0 +1,215 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Market Prices | AgriConnect AI</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f3f7f2;
+    color: #25352a;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #176b35;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+    margin: 0 8px;
+    font-weight: 600;
+}
+
+main {
+    max-width: 1100px;
+    margin: 32px auto;
+    padding: 0 18px;
+}
+
+h1 {
+    color: #176b35;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 14px 0;
+    box-shadow: 0 3px 14px #173b1710;
+}
+
+.btn {
+    display: inline-block;
+    background: #176b35;
+    color: white;
+    padding: 11px 18px;
+    border: 0;
+    border-radius: 7px;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+input, select {
+    padding: 12px;
+    border: 1px solid #ccd5cb;
+    border-radius: 7px;
+    width: 200px;
+    max-width: 100%;
+    background: white;
+    font-size: 15px;
+}
+
+form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+label {
+    font-weight: 500;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th, td {
+    text-align: left;
+    padding: 11px;
+    border-bottom: 1px solid #e5ebe3;
+}
+
+th {
+    background: #eaf2e8;
+}
+
+@media(max-width:650px) {
+    form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    input, select, .btn {
+        width: 100%;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    th, td {
+        padding: 7px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <strong>🌿 AgriConnect AI</strong>
+    <a href="{{ url_for('home') }}">Home</a>
+</header>
+
+<main>
+
+    <h1>Market Price Intelligence</h1>
+
+    <div class="card">
+
+        <form method="GET">
+
+            <label for="crop">Crop name</label>
+
+            <select name="crop" id="crop" required>
+                <option value="">Select Crop</option>
+
+                {% for item in crop_names %}
+                <option value="{{ item.crop_name }}"
+                    {% if crop == item.crop_name %}selected{% endif %}>
+                    {{ item.crop_name|title }}
+                </option>
+                {% endfor %}
+
+            </select>
+
+            <label for="location">Location (optional)</label>
+
+            <input
+                type="text"
+                name="location"
+                id="location"
+                value="{{ location or '' }}"
+                placeholder="Enter location"
+            >
+
+            <button type="submit" class="btn">
+                Find Prices
+            </button>
+
+        </form>
+
+    </div>
+
+    {% if prices %}
+
+    <div class="card" style="overflow:auto">
+
+        <table>
+            <tr>
+                <th>Crop</th>
+                <th>Market</th>
+                <th>Location</th>
+                <th>Min Price</th>
+                <th>Max Price</th>
+                <th>Modal Price</th>
+                <th>Date</th>
+            </tr>
+
+            {% for p in prices %}
+            <tr>
+                <td>{{ p.crop_name }}</td>
+                <td>{{ p.market_name }}</td>
+                <td>{{ p.location }}</td>
+                <td>{{ p.min_price }}</td>
+                <td>{{ p.max_price }}</td>
+                <td>{{ p.modal_price }}</td>
+                <td>{{ p.price_date }}</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+    {% elif crop %}
+
+    <div class="card">
+        No market price records found for this crop.
+    </div>
+
+    {% endif %}
+
+</main>
+
+</body>
+</html>

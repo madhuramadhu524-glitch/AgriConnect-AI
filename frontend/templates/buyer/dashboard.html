@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Buyer Dashboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f7f2;color:#25352a;font-family:Arial,sans-serif}
+header{background:#176b35;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+header a{color:white;text-decoration:none;margin:0 8px;font-weight:600}
+main{max-width:1100px;margin:32px auto;padding:0 18px}
+h1{color:#176b35} .card{background:white;border-radius:12px;padding:20px;margin:14px 0;box-shadow:0 3px 14px #173b1710}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.btn{display:inline-block;background:#176b35;color:white;padding:10px 16px;border:0;border-radius:7px;text-decoration:none;cursor:pointer;font-weight:600}
+.btn.alt{background:#e6efe5;color:#176b35}.btn.danger{background:#b52e2e}
+input,select{padding:10px;border:1px solid #ccd5cb;border-radius:6px;max-width:100%}
+table{width:100%;border-collapse:collapse;background:white}th,td{text-align:left;padding:11px;border-bottom:1px solid #e5ebe3}th{background:#eaf2e8}
+.status{font-weight:bold;text-transform:capitalize}.muted{color:#6b786d}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.notice{padding:10px;background:#e9f5e9;border-radius:7px;margin:10px 0}
+@media(max-width:650px){table{font-size:13px}th,td{padding:7px}header{gap:10px}}
+</style>
+</head><body>
+<header><strong>🌿 AgriConnect AI</strong><nav><a href="{{ url_for('buyer_products') }}">Marketplace</a><a href="{{ url_for('buyer_my_bids') }}">My Bids</a><a href="{{ url_for('buyer_transactions') }}">Transactions</a><a href="{{ url_for('buyer_wallet') }}">Wallet</a><a href="{{ url_for('equipment_marketplace') }}">Equipment</a><a href="{{ url_for('auth.logout') }}">Logout</a></nav></header>
+<main><h1>Welcome, {{ session.get('name','Buyer') }}!</h1><div class="grid"><div class="card"><h2>{{ bid_count }}</h2><p>Bids submitted</p></div><div class="card"><h2>{{ tx_count }}</h2><p>Transactions</p></div><div class="card"><h2>₹{{ wallet.balance }}</h2><p>Wallet balance</p></div></div>
+<div class="grid"><a class="card btn" href="{{ url_for('buyer_products') }}">Browse Marketplace</a><a class="card btn" href="{{ url_for('buyer_my_bids') }}">Track My Bids</a><a class="card btn" href="{{ url_for('market_prices') }}">Market Prices</a><a class="card btn" href="{{ url_for('ai_market.dashboard') }}">AI Market Dashboard</a><a class="card btn" href="{{ url_for('ai_market.assistant') }}">AI Voice Assistant</a><a class="card btn" href="{{ url_for('equipment_marketplace') }}">Equipment Marketplace</a></div>
+<div class="card"><h2>AgriConnect Assistant</h2><p>Ask about crop market prices and marketplace guidance.</p><input id="question" placeholder="e.g. market price of potato"><button class="btn" onclick="askAssistant()">Ask</button><button class="btn alt" onclick="speakQuestion()">🎙 Speak</button><p id="answer"></p></div>
+</main><script>
+async function askAssistant(){const message=document.getElementById('question').value;const r=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message})});const d=await r.json();document.getElementById('answer').textContent=d.reply;}
+function speakQuestion(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Speech recognition is not supported in this browser.');return;}const rec=new SR();rec.lang='en-IN';rec.onresult=e=>{document.getElementById('question').value=e.results[0][0].transcript;askAssistant();};rec.start();}
+</script></body></html>
